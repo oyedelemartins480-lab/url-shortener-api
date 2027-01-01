@@ -33,7 +33,7 @@ def clean_url(url) -> str:
     except ValidationError:
         # Also stops javascript: and data: links, which could run code in a browser.
         raise Problem("url", "That is not a valid http or https address") from None
-    if urlsplit(url).hostname == urlsplit(settings.PUBLIC_URL).hostname:
+    if urlsplit(url).hostname.rstrip(".") == urlsplit(settings.PUBLIC_URL).hostname.rstrip("."):
         raise Problem("url", "That is already one of our links")  # or two could point at each other for ever
     return url
 
