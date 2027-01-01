@@ -111,3 +111,9 @@ class StatsTests(Base):
         stored = str(list(DailyClicks.objects.values()))
         self.assertNotIn("secret", stored)
         self.assertNotIn("10.1.2.3", stored)
+
+
+class OwnHostTests(Base):
+    def test_trailing_dot_does_not_get_round_the_own_link_check(self):
+        with self.settings(PUBLIC_URL="https://sho.rt"):
+            self.assertEqual(self.make(url="https://sho.rt./abc").status_code, 400)
